@@ -2,8 +2,14 @@
 
 set -euo pipefail
 
+CHROOTDIR="/chroot/domjudge"
+
 # Usage: https://github.com/DOMjudge/domjudge/blob/main/misc-tools/dj_make_chroot.in#L58-L87
 /opt/domjudge/judgehost/bin/dj_make_chroot
+
+# Apply the ICPC contest image's compiler setup: GCC 14, PyPy from the PPA and
+# the pinned Kotlin compiler.
+/scripts/customize-chroot.sh "$CHROOTDIR"
 
 cd /
 echo "[..] Compressing chroot"

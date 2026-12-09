@@ -16,7 +16,9 @@
         "DOCKERHUB",
         "domjudge",
         "Domserver",
+        "ICPC",
         "judgehost",
+        "kotlinc",
         "shellcheck"
     ],
 }
