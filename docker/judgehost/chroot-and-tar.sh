@@ -2,26 +2,14 @@
 
 set -euo pipefail
 
+CHROOTDIR="/chroot/domjudge"
+
 # Usage: https://github.com/DOMjudge/domjudge/blob/main/misc-tools/dj_make_chroot.in#L58-L87
 /opt/domjudge/judgehost/bin/dj_make_chroot
 
-# ICPC 2025 requires kotlin compiler
-echo "[..] Installing Kotlin compiler"
-KOTLIN_VERSION="1.9.24"
-KOTLIN_URL="https://github.com/JetBrains/kotlin/releases/download/v${KOTLIN_VERSION}/kotlin-compiler-${KOTLIN_VERSION}.zip"
-
-# Download and install Kotlin compiler in chroot
-wget -q "${KOTLIN_URL}" -O /tmp/kotlin-compiler.zip
-mkdir -p /chroot/domjudge/usr/local/lib
-unzip -q /tmp/kotlin-compiler.zip -d /chroot/domjudge/usr/local/lib/
-rm /tmp/kotlin-compiler.zip
-
-# Create symlinks for kotlin binaries in chroot
-mkdir -p /chroot/domjudge/usr/local/bin
-ln -sf /usr/local/lib/kotlinc/bin/kotlinc /chroot/domjudge/usr/local/bin/kotlinc
-ln -sf /usr/local/lib/kotlinc/bin/kotlin /chroot/domjudge/usr/local/bin/kotlin
-
-echo "[..] Kotlin ${KOTLIN_VERSION} installed successfully"
+# Apply the ICPC contest image's compiler setup: GCC 14, PyPy from the PPA and
+# the pinned Kotlin compiler.
+/scripts/customize-chroot.sh "$CHROOTDIR"
 
 cd /
 echo "[..] Compressing chroot"
